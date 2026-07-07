@@ -262,10 +262,28 @@
  </div>
 </form>
  </div>
+
+ <!-- Version Number -->
+ <div class="fixed bottom-2 right-2 text-zinc-400/50 text-xs font-mono pointer-events-none z-50 select-none">
+ v1.2
+ </div>
+
  <script>
  // Set minimum booking date to today dynamically
  const today = new Date().toISOString().split('T')[0];
  document.getElementById('bookingDate').setAttribute('min', today);
+
+ // Fix for mobile keyboard blocking inputs
+ // This explicitly scrolls the active input into the center of the screen
+ const formElements = document.querySelectorAll('input:not([type="radio"]), select, textarea');
+ formElements.forEach(el => {
+     el.addEventListener('focus', function() {
+         // Slight delay gives the virtual keyboard time to fully animate onto the screen
+         setTimeout(() => {
+             this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+         }, 300); 
+     });
+ });
  </script>
 </body>
 </html>
