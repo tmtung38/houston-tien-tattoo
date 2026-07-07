@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;"> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+
+ <title>Tattoo Booking & Consultation</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <style>
+ body { background-color: #121212; color: #e0e0e0; font-family: 'Courier New', Courier, monospace; }
+ /* Style to ensure the honeypot field remains completely invisible to real users */
+ .absolute-hidden { position: absolute; left: -5000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+ 
+/* New Gothic Font Class */
+ .font-gothic { font-family: 'Pirata One', system-ui; }
+ </style>
+</head>
+<body class="bg-[#c73508] text-zinc-100 min-h-screen flex items-center justify-center p-4 sm:p-6">
+
+ <div class="w-full max-w-3xl bg-zinc-800 border border-zinc-100 rounded-xl shadow-2xl p-6 sm:p-10 my-6">
+ <div class="text-center mb-8 border-b border-zinc-800 pb-6">
+ <h1 class="text-4xl sm:text-5xl tracking-widest text-amber-500 mb-2 font-gothic">Houston Tien Tattoo</h1>
+ <p class="text-zinc-400 text-sm sm:text-base">Book your session and share your unique tattoo concept</p>
+ </div>
+<form id="tattooBookingForm" class="space-y-6" action="https://formspree.io/f/mqevdaeb" method="POST" autocomplete="on">
+ 
+<div class="absolute-hidden" aria-hidden="true">
+ <label for="form_backend_special_field">Leave this field blank</label>
+ <input type="text" id="form_backend_special_field" name="_gotcha" tabindex="-1" autocomplete="off">
+ </div>
+ 
+<div>
+ <h2 class="text-lg font-bold text-amber-500 uppercase tracking-wider mb-4">1. Personal Information</h2>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Full Name *</label>
+ <input type="text" name="Full_Name" required maxlength="100" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Phone Number *</label>
+ <input type="tel" name="Phone_Number" required maxlength="20" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ <div class="sm:col-span-2">
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Instagram / Facebook Link (For design consultation)</label>
+ <input type="url" name="Social_Link" placeholder="https://instagram.com/..." class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ </div>
+ </div>
+
+ <hr class="border-zinc-800 my-6">
+
+ <div>
+ <h2 class="text-lg font-bold text-amber-500 uppercase tracking-wider mb-4">2. Schedule Your Appointment</h2>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Select Date *</label>
+ <input type="date" id="bookingDate" name="Requested_Date" required class="w-full bg-zinc-600 border border-zinc-200 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Select Time Slot *</label>
+ <select name="Requested_Time" required class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ <option value="">-- Choose time --</option>
+ <option value="09:00 AM">09:00 AM</option>
+ <option value="01:30 PM">01:30 PM</option>
+ <option value="04:00 PM">04:00 PM</option>
+ <option value="19:30">07:30 PM</option>
+ </select>
+ </div>
+ </div>
+ </div>
+
+ <hr class="border-zinc-800 my-6">
+
+ <div>
+ <h2 class="text-lg font-bold text-amber-500 uppercase tracking-wider mb-4">3. Tattoo Concept & Details</h2>
+ <div class="space-y-4">
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Placement on Body *</label>
+ <input type="text" name="Body_Placement" placeholder="e.g., Outer forearm, wrist..." required maxlength="100" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Estimated Size *</label>
+ <input type="text" name="Estimated_Size" placeholder="e.g., 4x6&quot;, 10cm..." required maxlength="50" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Ink Style *</label>
+ <select name="Ink_Style" required class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ <option value="">-- Choose Style --</option>
+ <option value="Black & Grey">Black & Grey</option>
+ <option value="Color">Color Ink</option>
+ </select>
+ </div>
+ </div>
+ 
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Describe Your Idea *</label>
+ <textarea name="Idea_Description" rows="4" placeholder="Tell us about the story behind it, specific layout choices, and any details you want included..." required maxlength="2000" class="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
+ </div>
+ </div>
+ </div>
+
+ <hr class="border-zinc-800 my-6">
+
+ <div>
+ <h2 class="text-lg font-bold text-amber-500 uppercase tracking-wider mb-4">4. Safety & Eligibility</h2>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Are you 18 or older? *</label>
+ <select name="Age_Verification" required class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ <option value="">-- Select Option --</option>
+ <option value="Yes">Yes, I am 18 or older</option>
+ <option value="No">No, I am under 18</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Do you have any allergies? *</label>
+ <input type="text" name="Allergies" placeholder="e.g., Latex, ink, soaps, or 'None'" required maxlength="200" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ </div>
+ </div>
+ </div>
+
+ <div class="pt-4">
+ <button type="submit" id="submitBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold uppercase tracking-widest py-3 px-4 rounded transition shadow-lg transform hover:-translate-y-0.5 active:translate-y-0">
+ Submit Booking Request
+ </button>
+ </div>
+</form>
+ </div>
+ <script>
+ // Set minimum booking date to today dynamically
+ const today = new Date().toISOString().split('T')[0];
+ document.getElementById('bookingDate').setAttribute('min', today);
+ </script>
+</body>
+</html>
