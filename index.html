@@ -38,17 +38,13 @@
 <div>
  <h2 class="text-lg font-bold text-amber-500 uppercase tracking-wider mb-4">1. Personal Information</h2>
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
- <div>
+ <div class="flex flex-col h-full">
  <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Full Name *</label>
- <input type="text" name="Full_Name" required maxlength="100" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ <input type="text" name="Full_Name" required maxlength="100" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition mt-auto">
  </div>
- <div>
- <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Phone Number *</label>
- <input type="tel" name="Phone_Number" required maxlength="20" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
- </div>
- <div class="sm:col-span-2">
- <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Instagram / Facebook Link (For design consultation)</label>
- <input type="url" name="Social_Link" placeholder="https://instagram.com/..." class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ <div class="sm:col-span-1 flex flex-col h-full">
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Instagram User or Phone Number * (For design consultation/inquiry)</label>
+ <input type="text" name="Contact_Info" required placeholder="e.g., @username or 555-0123" class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition mt-auto">
  </div>
  </div>
  </div>
@@ -57,20 +53,152 @@
 
  <div>
  <h2 class="text-lg font-bold text-amber-500 uppercase tracking-wider mb-4">2. Schedule Your Appointment</h2>
- <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div class="space-y-6">
  <div>
- <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Select Date *</label>
- <input type="date" id="bookingDate" name="Requested_Date" required class="w-full bg-zinc-600 border border-zinc-200 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-2">Select Date *</label>
+ <input type="date" id="bookingDate" name="Requested_Date" required class="w-full bg-zinc-600 border border-zinc-800 rounded-xl px-4 py-3 text-zinc-200 focus:outline-none focus:border-amber-500 transition shadow-sm">
  </div>
  <div>
- <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Select Time Slot *</label>
- <select name="Requested_Time" required class="w-full bg-zinc-600 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition">
- <option value="">-- Choose time --</option>
- <option value="010:00 AM">10:00 AM</option>
- <option value="01:30 PM">01:30 PM</option>
- <option value="04:00 PM">04:00 PM</option>
- <option value="07:30 PM">07:30 PM</option>
- </select>
+ <label class="block text-xs uppercase font-semibold text-zinc-400 mb-3">Select Time Slot *</label>
+ <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+ 
+ <!-- Time Slot: 10:00 AM -->
+ <div>
+ <input type="radio" id="time_1000" name="Requested_Time" value="10:00 AM" class="peer sr-only" required>
+ <label for="time_1000" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 10:00 AM
+ </label>
+ </div>
+ 
+ <!-- Time Slot: 10:30 AM -->
+ <div>
+ <input type="radio" id="time_1030" name="Requested_Time" value="10:30 AM" class="peer sr-only" required>
+ <label for="time_1030" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 10:30 AM
+ </label>
+ </div>
+
+ <!-- Time Slot: 11:00 AM -->
+ <div>
+ <input type="radio" id="time_1100" name="Requested_Time" value="11:00 AM" class="peer sr-only" required>
+ <label for="time_1100" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 11:00 AM
+ </label>
+ </div>
+
+ <!-- Time Slot: 11:30 AM -->
+ <div>
+ <input type="radio" id="time_1130" name="Requested_Time" value="11:30 AM" class="peer sr-only" required>
+ <label for="time_1130" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 11:30 AM
+ </label>
+ </div>
+
+ <!-- Time Slot: 12:00 PM -->
+ <div>
+ <input type="radio" id="time_1200" name="Requested_Time" value="12:00 PM" class="peer sr-only" required>
+ <label for="time_1200" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 12:00 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 12:30 PM -->
+ <div>
+ <input type="radio" id="time_1230" name="Requested_Time" value="12:30 PM" class="peer sr-only" required>
+ <label for="time_1230" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 12:30 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 01:00 PM -->
+ <div>
+ <input type="radio" id="time_1300" name="Requested_Time" value="01:00 PM" class="peer sr-only" required>
+ <label for="time_1300" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 01:00 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 01:30 PM -->
+ <div>
+ <input type="radio" id="time_1330" name="Requested_Time" value="01:30 PM" class="peer sr-only" required>
+ <label for="time_1330" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 01:30 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 02:00 PM -->
+ <div>
+ <input type="radio" id="time_1400" name="Requested_Time" value="02:00 PM" class="peer sr-only" required>
+ <label for="time_1400" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 02:00 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 02:30 PM -->
+ <div>
+ <input type="radio" id="time_1430" name="Requested_Time" value="02:30 PM" class="peer sr-only" required>
+ <label for="time_1430" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 02:30 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 03:00 PM -->
+ <div>
+ <input type="radio" id="time_1500" name="Requested_Time" value="03:00 PM" class="peer sr-only" required>
+ <label for="time_1500" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 03:00 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 03:30 PM -->
+ <div>
+ <input type="radio" id="time_1530" name="Requested_Time" value="03:30 PM" class="peer sr-only" required>
+ <label for="time_1530" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 03:30 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 04:00 PM -->
+ <div>
+ <input type="radio" id="time_1600" name="Requested_Time" value="04:00 PM" class="peer sr-only" required>
+ <label for="time_1600" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 04:00 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 04:30 PM -->
+ <div>
+ <input type="radio" id="time_1630" name="Requested_Time" value="04:30 PM" class="peer sr-only" required>
+ <label for="time_1630" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 04:30 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 05:00 PM -->
+ <div>
+ <input type="radio" id="time_1700" name="Requested_Time" value="05:00 PM" class="peer sr-only" required>
+ <label for="time_1700" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 05:00 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 05:30 PM -->
+ <div>
+ <input type="radio" id="time_1730" name="Requested_Time" value="05:30 PM" class="peer sr-only" required>
+ <label for="time_1730" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 05:30 PM
+ </label>
+ </div>
+
+ <!-- Time Slot: 06:00 PM -->
+ <div>
+ <input type="radio" id="time_1800" name="Requested_Time" value="06:00 PM" class="peer sr-only" required>
+ <label for="time_1800" class="flex items-center justify-center w-full py-2.5 text-sm rounded-xl border border-zinc-700 bg-zinc-700/30 text-zinc-400 cursor-pointer hover:bg-zinc-600 hover:text-zinc-200 hover:border-zinc-500 peer-checked:bg-amber-500 peer-checked:text-zinc-950 peer-checked:border-amber-500 peer-checked:font-bold peer-checked:shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all duration-300 select-none">
+ 06:00 PM
+ </label>
+ </div>
+
+ </div>
  </div>
  </div>
  </div>
@@ -99,7 +227,7 @@
  </div>
  </div>
  
- <div>
+<div>
  <label class="block text-xs uppercase font-semibold text-zinc-400 mb-1">Describe Your Idea *</label>
  <textarea name="Idea_Description" rows="4" placeholder="Tell us about the story behind it, specific layout choices, and any details you want included..." required maxlength="2000" class="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-zinc-200 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
  </div>
